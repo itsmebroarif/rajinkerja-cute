@@ -1,0 +1,85 @@
+{
+  "name": "rajinkerja-id",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RajinKerja.id - Organizer Pekerjaan, tugas harian, proyek, keuangan, dan produktivitas. Semangat coding, terus berkarya!",
+  "author": "Auliya",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vue-cli-service serve --port 3000 --host 0.0.0.0",
+    "serve": "vue-cli-service serve --port 3000 --host 0.0.0.0",
+    "build": "vue-cli-service build",
+    "electron:dev": "concurrently -k \"yarn serve\" \"wait-on http://localhost:3000 && cross-env ELECTRON_START_URL=http://localhost:3000 electron .\"",
+    "electron:build": "vue-cli-service build && electron-builder"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "core-js": "^3.8.3",
+    "d3": "^7.9.0",
+    "jspdf": "^4.2.1",
+    "lucide-vue": "^0.503.0",
+    "marked": "^18.0.7",
+    "register-service-worker": "^1.7.2",
+    "three": "0.158.0",
+    "vue": "^3.2.13",
+    "vue-router": "^4.0.3",
+    "vuex": "^4.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-pwa": "~5.0.0",
+    "@vue/cli-plugin-router": "~5.0.0",
+    "@vue/cli-plugin-vuex": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "concurrently": "^10.0.5",
+    "cross-env": "^10.1.0",
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3",
+    "prettier": "3.5.3",
+    "wait-on": "^9.1.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "build": {
+    "appId": "com.rajinkerja.id",
+    "productName": "RajinKerja.id",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
